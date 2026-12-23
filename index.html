@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lista de Presentes — Laís &amp; Andrey</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #22201e;
+      --muted: #635d57;
+      --accent: #5e4b3c;
+      --accent-soft: #eae4dc;
+      --border: #dfd8ce;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .ui-font {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    /* Capa dividida com transição suave */
+    header.hero-split {
+      max-width: 940px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+    .hero-media {
+      position: relative;
+      min-width: 0;
+      min-height: 360px;
+      background: var(--accent-soft);
+    }
+    .hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+    /* Degradê suave só na borda direita, sem invadir o texto */
+    .hero-fade {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 72px;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--card));
+    }
+    .hero-content {
+      min-width: 0;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      background: var(--card);
+      position: relative;
+      z-index: 2;
+    }
+    .tag {
+      align-self: flex-start;
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+    .lead-quote {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.06rem;
+      font-style: italic;
+      line-height: 1.65;
+    }
+    .header-note {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    main {
+      max-width: 940px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(34, 32, 30, 0.06);
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background: var(--accent-soft);
+    }
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+    .card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: opacity 0.2s ease;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 460px;
+      width: calc(100% - 32px);
+      background: var(--card);
+      color: var(--text);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .pix-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.85rem;
+      word-break: break-all;
+      margin: 10px 0;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .modal-actions .btn {
+      flex: 1;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    @media (max-width: 720px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        min-height: 250px;
+        height: 260px;
+      }
+      .hero-fade {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        height: 64px;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--card));
+      }
+      .hero-content {
+        padding: 24px 22px 30px;
+        text-align: center;
+      }
+      .tag {
+        align-self: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-split">
+    <div class="hero-card">
+      <div class="hero-media">
+        <img class="hero-photo" src="./1_capa_web.jpg" alt="Laís e Andrey" />
+        <div class="hero-fade" aria-hidden="true"></div>
+      </div>
+      <div class="hero-content">
+        <span class="tag ui-font">06/02/2027 • Curitiba</span>
+        <h1>Laís &amp; Andrey</h1>
+        <p class="lead-quote">
+          Ficamos muito felizes em ter você com a gente nesse dia. Se quiser deixar um mimo para a nossa casa ou viagem, fique à vontade.
+        </p>
+        <p class="header-note ui-font">
+          As imagens são ilustrativas e os valores apresentados são simbólicos.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="grid"></main>
+
+  <dialog id="modal" class="ui-font">
+    <img id="m-img" class="modal-img" alt="" />
+    <h3 id="m-title" style="margin:0;"></h3>
+    <p id="m-desc" style="color:var(--muted); margin:6px 0 0;"></p>
+    <p style="margin:12px 0 4px;"><strong>Contribuição livre — você escolhe o valor no aplicativo do seu banco.</strong> </p>
+    <!--<p style="margin:0; font-size:0.86rem; color:var(--muted);">Se preferir, ajuste o valor no aplicativo do seu banco.</p>-->
+    <div class="pix-box" id="pix-key">chavepix@exemplo.com</div>
+    <div class="modal-actions">
+      <button class="btn" id="copy-pix" type="button">Copiar chave Pix</button>
+      <button class="btn btn-secondary" id="close-modal" type="button">Fechar</button>
+    </div>
+  </dialog>
+
+  <script>
+    const PIX_KEY = "chavepix@exemplo.com";
+
+    function makePlaceholder(label, bg = "#eae4dc", fg = "#5e4b3c") {
+      const safe = String(label).replace(/[<>&"]/g, "");
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="${bg}"/>
+          <rect x="32" y="32" width="736" height="436" rx="18" fill="none" stroke="${fg}" stroke-opacity="0.25" stroke-width="2"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${fg}" font-family="Georgia, serif" font-size="34">${safe}</text>
+        </svg>`
+      );
+    }
+
+    const GIFTS = [
+      {
+        id: 1,
+        title: "Eletrodomésticos para casa",
+        price: 300,
+        desc: "Ajude a equipar nosso lar com mais conforto e praticidade no dia a dia.",
+        img: "./5_eletrodomesticos.jpeg"
+      },
+      {
+        id: 2,
+
+        title: "Contribuição para carro novo",
+        price: 800,
+        desc: "Para facilitar nossa rotina e nos acompanhar em muitas estradas e passeios juntos.",
+        img: "./2_carro.jpg"        
+      },
+      {
+        id: 3,
+        title: "Contribuição para viagem internacional",
+        price: 500,
+        desc: "Ajude-nos a realizar o sonho de fazer uma viagem internacional inesquecível.",
+        img: "./3_viagem.jpg"
+      },
+      {
+        id: 4,
+        title: "Contribuição para terreno",
+        price: 1000,
+        desc: "Um empurrãozinho para conquistarmos nosso cantinho e construir o nosso futuro.",
+        img: "./4_casa.jpg"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const modal = document.getElementById("modal");
+    document.getElementById("pix-key").textContent = PIX_KEY;
+
+    function fmtBRL(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderGifts() {
+      grid.innerHTML = GIFTS.map(g => {
+        const fallback = makePlaceholder(g.title);
+        return `
+          <article class="card">
+            <img class="thumb" src="${g.img}" alt="${g.title}" loading="lazy" data-fallback="${fallback}" />
+            <div class="card-body">
+              <div>
+                <h2>${g.title}</h2>
+                <p>${g.desc}</p>
+              </div>
+              <div class="meta ui-font">
+  
+</div>
+              <button class="btn ui-font" data-id="${g.id}">
+                Contribuir via Pix
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    grid.addEventListener("error", e => {
+      const img = e.target;
+      if (img.tagName === "IMG" && img.dataset.fallback && !img.dataset.applied) {
+        img.dataset.applied = "1";
+        img.src = img.dataset.fallback;
+      }
+    }, true);
+
+    grid.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-id]");
+      if (!btn) return;
+      const gift = GIFTS.find(g => g.id === Number(btn.dataset.id));
+      if (!gift) return;
+
+      const mImg = document.getElementById("m-img");
+      const fallback = makePlaceholder(gift.title);
+      mImg.dataset.applied = "";
+      mImg.src = gift.img;
+      mImg.alt = gift.title;
+      mImg.onerror = () => {
+        if (!mImg.dataset.applied) {
+          mImg.dataset.applied = "1";
+          mImg.src = fallback;
+        }
+      };
+
+      document.getElementById("m-title").textContent = gift.title;
+      document.getElementById("m-desc").textContent = gift.desc;
+
+      const priceEl = document.getElementById("m-price");
+      if (priceEl) {
+        priceEl.textContent = fmtBRL(gift.price);
+      }
+
+      modal.showModal();
+    });
+
+    document.getElementById("copy-pix").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(PIX_KEY); } catch (_) {}
+      modal.close();
+    });
+
+    document.getElementById("close-modal").addEventListener("click", () => modal.close());
+
+    renderGifts();
+  </script>
+</body>
+</html>
