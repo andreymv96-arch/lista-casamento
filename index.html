@@ -61,7 +61,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: 72px;
+      width: 10px;
       pointer-events: none;
       background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--card));
     }
@@ -297,7 +297,11 @@
     <p style="margin:12px 0 4px;">
   <strong>Referência:</strong> <span id="m-price"></span> — contribuição livre no app do seu banco.
 </p>
-    <div class="pix-box" id="pix-key">chavepix@exemplo.com</div>
+    <div class="pix-info" style="font-size:0.9rem; color:var(--muted); margin:10px 0;">
+      <div><strong>Nome: Andrey Matheus Vianna</strong> <span id="pix-name"></span></div>
+      <div><strong>Banco: NuBank</strong> <span id="pix-bank"></span></div>
+    </div>
+    <div class="pix-box" id="pix-key">41 9 84353526</div>
     <div class="modal-actions">
       <button class="btn" id="copy-pix" type="button">Copiar chave Pix</button>
       <button class="btn btn-secondary" id="close-modal" type="button">Fechar</button>
@@ -305,7 +309,7 @@
   </dialog>
 
   <script>
-    const PIX_KEY = "chavepix@exemplo.com";
+    const PIX_KEY = "41 9 84353526";
 
     function makePlaceholder(label, bg = "#eae4dc", fg = "#5e4b3c") {
       const safe = String(label).replace(/[<>&"]/g, "");
