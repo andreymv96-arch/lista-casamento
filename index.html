@@ -94,20 +94,23 @@
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: 0.01em;
+      text-align: center;
     }
     .lead-quote {
-      margin: 0;
+      margin: 20px 0 0;
       color: var(--text);
-      font-size: 1.06rem;
+      font-size: 1.4rem;
       font-style: italic;
       line-height: 1.65;
+      text-align: center;
     }
     .header-note {
       margin: 18px 0 0;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 1rem;
+      text-align: center;
     }
 
     main {
@@ -258,7 +261,7 @@
   <header class="hero-split">
     <div class="hero-card">
       <div class="hero-media">
-        <img class="hero-photo" src="./1_capa_web.jpg" alt="Laís e Andrey" />
+        <img class="hero-photo" src="./0_capa_web.jpg" alt="Laís e Andrey" />
         <div class="hero-fade" aria-hidden="true"></div>
       </div>
       <div class="hero-content">
@@ -280,8 +283,9 @@
     <img id="m-img" class="modal-img" alt="" />
     <h3 id="m-title" style="margin:0;"></h3>
     <p id="m-desc" style="color:var(--muted); margin:6px 0 0;"></p>
-    <p style="margin:12px 0 4px;"><strong>Contribuição livre — você escolhe o valor no aplicativo do seu banco.</strong> </p>
-    <!--<p style="margin:0; font-size:0.86rem; color:var(--muted);">Se preferir, ajuste o valor no aplicativo do seu banco.</p>-->
+    <p style="margin:12px 0 4px;">
+  <strong>Referência:</strong> <span id="m-price"></span> — contribuição livre no app do seu banco.
+</p>
     <div class="pix-box" id="pix-key">chavepix@exemplo.com</div>
     <div class="modal-actions">
       <button class="btn" id="copy-pix" type="button">Copiar chave Pix</button>
@@ -306,28 +310,55 @@
     const GIFTS = [
       {
         id: 1,
-        title: "Eletrodomésticos para casa",
-        price: 300,
-        desc: "Ajude a equipar nosso lar com mais conforto e praticidade no dia a dia.",
-        img: "./5_eletrodomesticos.jpeg"
+        title: "Jogo de toalhas",
+        price: 100,
+        desc: "Para deixar nosso banheiro mais aconchegante e completo.",
+        img: "./toalhas.jpg"
       },
       {
         id: 2,
-
-        title: "Contribuição para carro novo",
-        price: 800,
-        desc: "Para facilitar nossa rotina e nos acompanhar em muitas estradas e passeios juntos.",
-        img: "./2_carro.jpg"        
+                title: "Liquidificador",
+        price: 150,
+        desc: "Para preparar sucos, vitaminas e receitas deliciosas no nosso dia a dia.",
+        img: "./liquidificador.jpg"
       },
       {
         id: 3,
+        title: "Air fryer",
+        price: 250,
+        desc: "Mais praticidade e rapidez para prepararmos refeições juntos.",
+        img: "./airfryer.jpg"
+      },
+      {
+        id: 4,
+        title: "Jogo de cama",
+        price: 300,
+        desc: "Conforto e carinho para deixar nosso quarto ainda mais acolhedor.",
+        img: "./jogo-de-cama.jpg"
+      },
+      {
+        id: 5,
+        title: "Cafeteira",
+        price: 350,
+        desc: "Para começarmos as manhãs com um café quentinho e feito com amor.",
+        img: "./cafeteira.jpg"
+      },
+      {
+        id: 6,
+        title: "Contribuição para carro novo",
+        price: 500,
+        desc: "Para facilitar nossa rotina e nos acompanhar em muitas estradas e passeios juntos.",
+        img: "./2_carro.jpg"
+      },
+      {
+        id: 7,
         title: "Contribuição para viagem internacional",
         price: 500,
         desc: "Ajude-nos a realizar o sonho de fazer uma viagem internacional inesquecível.",
         img: "./3_viagem.jpg"
       },
       {
-        id: 4,
+        id: 8,
         title: "Contribuição para terreno",
         price: 1000,
         desc: "Um empurrãozinho para conquistarmos nosso cantinho e construir o nosso futuro.",
@@ -355,8 +386,10 @@
                 <p>${g.desc}</p>
               </div>
               <div class="meta ui-font">
-  
+  <span>Contribuição livre via Pix</span>
+  <span>Valor referência: ${fmtBRL(g.price)}</span>
 </div>
+  
               <button class="btn ui-font" data-id="${g.id}">
                 Contribuir via Pix
               </button>
@@ -396,9 +429,7 @@
       document.getElementById("m-desc").textContent = gift.desc;
 
       const priceEl = document.getElementById("m-price");
-      if (priceEl) {
-        priceEl.textContent = fmtBRL(gift.price);
-      }
+if (priceEl) priceEl.textContent = fmtBRL(gift.price);
 
       modal.showModal();
     });
